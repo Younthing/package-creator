@@ -1,6 +1,6 @@
 {
   "name": "package-developer",
-  "version": "0.1.0+codex.20260627170150",
+  "version": "0.1.0+codex.20260627170846",
   "description": "Develop, harden, and review best-practice R and Python packages with separate language-specific Codex skills.",
   "author": {
     "name": "Local developer"
