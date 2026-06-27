@@ -1,0 +1,25 @@
+{
+  "name": "package-developer",
+  "version": "0.1.0+codex.20260627163533",
+  "description": "Develop, harden, and review best-practice R and Python packages with separate language-specific Codex skills.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Package Developer",
+    "shortDescription": "Build rigorous R and Python packages.",
+    "longDescription": "Package Developer provides separate R and Python package development skills for requirement-driven package structure, public API design, dependency discipline, tests, documentation, metadata, CI, and release-readiness checks.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Review"
+    ],
+    "defaultPrompt": [
+      "Use $r-package-dev-workflow to build a best-practice R package from these requirements.",
+      "Use $python-package-dev-workflow to turn this Python module into a tested package.",
+      "Use the package development skills to audit this package against release-quality gates."
+    ]
+  }
+}

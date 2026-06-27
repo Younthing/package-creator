@@ -1,0 +1,4 @@
+interface:
+  display_name: "R Package Dev Workflow"
+  short_description: "Build rigorous R packages"
+  default_prompt: "Use $r-package-dev-workflow to build a best-practice R package from my requirements and references."
