@@ -8,10 +8,11 @@ Extract or infer these items before implementation:
 
 - Distribution name, import package name, target users, supported Python versions, license, and distribution target.
 - Public API: functions, classes, CLI entry points, inputs, outputs, errors, side effects, and compatibility expectations.
-- Reference standards: user-provided docs, examples, existing project conventions, PyPI constraints, PyPA guidance, or team rules.
+- Toolchain target: uv-first default, migration to uv, or preservation of an existing coherent toolchain.
+- Reference standards: user-provided docs, examples, existing project conventions, PyPI constraints, PyPA guidance, uv guidance, or team rules.
 - Non-goals: features or platforms explicitly out of scope.
 
-Ask only when a missing answer materially changes package layout, public API, license, dependency strategy, or release target. Otherwise state the assumption and proceed.
+Ask only when a missing answer materially changes package layout, public API, license, dependency strategy, uv migration, or release target. Otherwise state the assumption and proceed.
 
 ## 2. Inspect Existing Work
 
@@ -29,7 +30,7 @@ Then inspect relevant files directly:
 - `README.md`
 - `LICENSE`
 - `.github/workflows/`
-- existing Ruff, pytest, mypy, pyright, tox, nox, uv, hatch, poetry, or pdm config
+- `uv.lock`, `.python-version`, and existing Ruff, pytest, mypy, pyright, tox, nox, uv, hatch, poetry, or pdm config
 
 Do not infer quality from file presence alone. Read representative code, tests, and metadata before changing design.
 
@@ -40,15 +41,15 @@ Create a working trace map, even if it stays internal:
 - Each required behavior has implementation.
 - Each public behavior has pytest coverage.
 - Each public API has user-facing documentation or README coverage.
-- Each dependency is justified as runtime, optional, test, docs, or dev tooling.
+- Each dependency is justified as runtime, optional user-facing feature, dev, test, docs, or security tooling.
 - Each reference-standard rule is satisfied, explicitly deferred, or not applicable.
 
 When references conflict, prefer this order:
 
 1. Explicit user instruction in the current task.
 2. Repository-local standards and existing coherent tooling.
-3. Official Python packaging standards.
-4. This skill's default conventions.
+3. Official uv and Python packaging standards.
+4. This skill's uv-first default conventions.
 
 ## 4. Design Before Editing
 
@@ -65,9 +66,9 @@ Avoid broad rewrites when local changes solve the package-quality problem.
 
 ## 5. Implement As A Python Package
 
-For new packages, create the full minimal package surface in one pass: `pyproject.toml`, source package, tests, README, license file or selected license, and development tooling config.
+For new packages, create the full minimal package surface in one pass: `pyproject.toml`, `uv.lock`, source package, tests, README, license file or selected license, and development tooling config. Use `references/uv-workflow.md` for the default command sequence.
 
-For existing packages, preserve coherent conventions. Refactor only where it improves correctness, packageability, testing, metadata, documentation, or user-facing API quality.
+For existing packages, preserve coherent conventions. Migrate to uv only when requested, when the repository already partially uses uv, or when replacing an incoherent toolchain improves correctness, packageability, testing, metadata, documentation, or user-facing API quality.
 
 Do not commit generated build artifacts under `dist/`, caches, virtualenvs, or coverage outputs unless the repository already tracks them intentionally.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "python dev"
+  short_description: "Build uv-first Python packages"
+  default_prompt: "Use $python-dev to build a uv-first Python package from my requirements and references."

@@ -7,7 +7,7 @@ User:
 
 Expected behavior:
 
-- Trigger `r-package-dev-workflow`.
+- Trigger `r-dev`.
 - Read `workflow.md`, `r-package.md`, and `quality-gates.md`.
 - Create package structure, `DESCRIPTION`, R functions, roxygen docs, tests, README, and NEWS.
 - Run available R validation commands.
@@ -20,7 +20,7 @@ User:
 
 Expected behavior:
 
-- Trigger `r-package-dev-workflow`.
+- Trigger `r-dev`.
 - Inspect `DESCRIPTION`, `NAMESPACE`, `R/`, tests, docs, vignettes, README, and CI.
 - Run safe validation commands when feasible.
 - Lead review output with release-blocking findings.

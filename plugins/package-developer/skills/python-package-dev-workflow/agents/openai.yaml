@@ -1,4 +1,0 @@
-interface:
-  display_name: "Python Package Dev Workflow"
-  short_description: "Build rigorous Python packages"
-  default_prompt: "Use $python-package-dev-workflow to build a best-practice Python package from my requirements and references."

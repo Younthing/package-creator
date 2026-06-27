@@ -1,9 +1,9 @@
 ---
-name: r-package-dev-workflow
+name: r-dev
 description: Develop, refactor, harden, or review production-quality R packages from user requirements and reference standards. Use when the user asks to create an R package, improve an R package, convert R scripts into a package, design R package APIs, write standardized roxygen2 function comments, configure DESCRIPTION/NAMESPACE, add testthat tests, add vignettes, configure pkgdown, add GitHub Actions for R CMD check or coverage, prepare CRAN checks including --as-cran, URL checks, spelling checks, or assess R package release readiness.
 ---
 
-# R Package Dev Workflow
+# R Dev
 
 ## Purpose
 
