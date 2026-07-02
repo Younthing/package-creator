@@ -37,8 +37,9 @@ Use `usethis` helpers when available and appropriate. If the repository already 
 Use `rstudio = FALSE` for agent and CLI execution:
 
 ```r
-usethis::create_package("pkg", rstudio = FALSE)
-usethis::use_git()
+usethis::create_package("pkg", rstudio = FALSE, open = FALSE)
+usethis::proj_set("pkg", force = TRUE)
+gert::git_init("pkg")
 usethis::use_mit_license("Name")
 usethis::use_readme_rmd()
 usethis::use_roxygen_md()
@@ -47,6 +48,10 @@ usethis::use_testthat()
 usethis::use_vignette("<main-workflow>")
 usethis::use_pkgdown()
 ```
+
+If `pkg` is inside an existing repository or project, run `options(usethis.allow_nested_project = TRUE)` before `create_package()`. `cd`/`setwd()` is not enough: `usethis` can still resolve the active project to the parent repository. Always call `usethis::proj_set("<target-path>", force = TRUE)` before `use_mit_license()`, `use_readme_rmd()`, `use_testthat()`, or other follow-up helpers.
+
+Initialize Git inside the package by default, even when it is nested under a parent repository, when the package is intended to be a standalone repository. For monorepo-style package directories, skip `gert::git_init()` or pass `--git never` to the wrapper, and remove any partial `.git/hooks/` directory that `use_readme_rmd()` leaves behind.
 
 Choose the vignette name from the main user workflow, such as `analysis-workflow`, `gene-list`, or `variant-annotation`; do not force `introduction` unless that is the clearest name.
 

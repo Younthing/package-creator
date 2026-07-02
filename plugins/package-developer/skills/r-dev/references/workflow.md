@@ -68,7 +68,20 @@ Avoid broad rewrites when local changes solve the package-quality problem.
 
 ## 5. Implement As An R Package
 
-For new packages, create the project with `usethis::create_package(<path>, rstudio = FALSE)` or the `scripts/create_r_package.py` wrapper. Do not create the package directory tree by hand with Python or shell except for small follow-up files that usethis does not own.
+For new packages, create the project with `usethis::create_package(<path>, rstudio = FALSE, open = FALSE)` or the `scripts/create_r_package.py` wrapper. Do not create the package directory tree by hand with Python or shell except for small follow-up files that usethis does not own.
+
+When creating a package at a specified path inside an existing repository or project, do not rely on `setwd()` alone. `usethis` may still discover the parent project and write later `use_*()` outputs there. Use this sequence:
+
+```r
+options(usethis.allow_nested_project = TRUE)
+usethis::create_package("<target-path>", rstudio = FALSE, open = FALSE)
+usethis::proj_set("<target-path>", force = TRUE)
+gert::git_init("<target-path>")
+```
+
+After every `use_*()` call in this situation, verify outputs landed under the target package, not the parent repository. Initialize Git after `proj_set()` so helpers such as `usethis::use_readme_rmd()` install hooks in the target package repository. If the user explicitly wants the parent repository to own package tracking instead, skip `gert::git_init()` and remove any partial `<target-path>/.git/hooks/` directory that `usethis` may leave behind.
+
+The `scripts/create_r_package.py` wrapper applies this pattern and defaults to `--git always`. Use `--git never` only when the package should not become a standalone Git repository.
 
 Create the full minimal package surface in one pass: `DESCRIPTION`, `R/`, roxygen docs, tests, README, `NEWS.md`, license file or selected license, at least one vignette for the main usage workflow, pkgdown configuration, and development tooling config. Add `data/` for user-facing package datasets and `inst/` for installed static resources only when the requirements need them.
 

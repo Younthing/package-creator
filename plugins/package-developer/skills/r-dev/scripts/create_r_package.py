@@ -14,15 +14,28 @@ def r_string(value: str) -> str:
 
 
 def build_r_script(args: argparse.Namespace) -> str:
+    path = r_string(str(Path(args.path).expanduser()))
     commands = [
-        f"usethis::create_package({r_string(str(Path(args.path).expanduser()))}, rstudio = FALSE)",
-        "usethis::use_git()",
-        f"usethis::use_mit_license({r_string(args.license_holder)})",
-        "usethis::use_readme_rmd()",
-        "usethis::use_roxygen_md()",
-        "usethis::use_news_md()",
-        "usethis::use_testthat()",
+        "options(usethis.allow_nested_project = TRUE)",
+        f".pkg_path <- normalizePath({path}, mustWork = FALSE)",
+        "usethis::create_package(.pkg_path, rstudio = FALSE, open = FALSE)",
+        "usethis::proj_set(.pkg_path, force = TRUE)",
+        ".pkg_root <- normalizePath(.pkg_path, mustWork = TRUE)",
     ]
+    if args.git != "never":
+        commands.append("gert::git_init(.pkg_root)")
+
+    commands.extend(
+        [
+            f"usethis::use_mit_license({r_string(args.license_holder)})",
+            "usethis::use_readme_rmd()",
+            ".partial_git <- file.path(.pkg_root, '.git')",
+            "if (dir.exists(.partial_git) && !file.exists(file.path(.partial_git, 'config'))) unlink(.partial_git, recursive = TRUE, force = TRUE)",
+            "usethis::use_roxygen_md()",
+            "usethis::use_news_md()",
+            "usethis::use_testthat()",
+        ]
+    )
     for vignette in args.vignette:
         commands.append(f"usethis::use_vignette({r_string(vignette)})")
     if args.pkgdown:
@@ -43,6 +56,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", help="Target package path passed to usethis::create_package()")
     parser.add_argument("--license-holder", default="Liu Yan", help="Name for MIT license holder")
+    parser.add_argument(
+        "--git",
+        choices=["always", "never"],
+        default="always",
+        help="Git handling: initialize a standalone package repository or skip Git initialization",
+    )
     parser.add_argument(
         "--vignette",
         action="append",
